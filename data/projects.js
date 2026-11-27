@@ -91,7 +91,7 @@ export const projects = [
     tagline: 'All of Apple Health, on every screen you own.',
     badge: 'New',
     description:
-      'A private health dashboard for Mac, iPad, iPhone and Apple Watch. Charts you can explore across years, blood tests read on your device and charted over time, readiness and training load, guided workouts on your wrist, and an MCP server so your AI agents can read it all. Synced through your own iCloud.',
+      'A private health dashboard for Mac, iPad, iPhone and Apple Watch. Charts you can explore across years, blood tests read on your device and charted over time, readiness and training load, guided workouts on your wrist, and an MCP server so your AI agents can read it all. Synced directly between your devices, with no cloud in between.',
     platform: 'macOS · iOS · watchOS 26+',
     stack: ['Swift 6', 'SwiftUI', 'HealthKit'],
     license: 'Free',

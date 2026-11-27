@@ -378,7 +378,7 @@ export const details = {
 
 
   onepulse: {
-    heroNote: 'Native SwiftUI on Mac, iPad, iPhone and Apple Watch. Your health data goes from Apple Health to your own devices and your own iCloud; there is no OnePulse server, no account and no analytics.',
+    heroNote: 'Native SwiftUI on Mac, iPad, iPhone and Apple Watch. Your health data goes from Apple Health straight to your other devices, over your Wi-Fi or device to device; there is no OnePulse server, no cloud, no account and no analytics.',
     stats: [
       ['130+', 'lab markers recognised'],
       ['21', 'MCP tools for your agents'],
@@ -501,7 +501,7 @@ export const details = {
         id: 'body',
         kicker: 'Body progress',
         title: 'Progress you can see',
-        body: 'Guided check-in photos, measured on your device: waist, V-taper, face and more, with an aligned before-and-after slider and a timelapse. Lock them behind Face ID if you like. The photos never leave your devices and your iCloud.',
+        body: 'Guided check-in photos, measured on your device: waist, V-taper, face and more, with an aligned before-and-after slider and a timelapse. Lock them behind Face ID if you like. The photos never leave your own devices.',
         media: { type: 'img', src: '/onepulse/mac-body.png', alt: 'Body progress: a before and after slider with measured changes', w: 1440, h: 900 },
         flip: true,
       },
@@ -509,7 +509,7 @@ export const details = {
         id: 'iphone',
         kicker: 'iPhone',
         title: 'Your iPhone collects, every screen shows',
-        body: 'The iPhone reads Apple Health and syncs it in the background, through your own iCloud Drive, to OnePulse on your Mac and iPad. All of them show the same dashboard.',
+        body: 'The iPhone reads Apple Health and sends it straight to OnePulse on your Mac and iPad, over your Wi-Fi or device to device when there’s no shared network. No iCloud, no server. All of them show the same dashboard.',
         media: {
           type: 'phones',
           shots: [
@@ -551,8 +551,8 @@ export const details = {
     ],
     steps: [
       ['iPhone first', 'Install OnePulse on the iPhone that has your Health data, and allow the types you want.'],
-      ['Let it sync', 'It sends your history to your own iCloud Drive, then keeps up in the background.'],
-      ['Open the Mac or iPad', 'Install it there with the same Apple Account. The same dashboard appears.'],
+      ['Pair your devices', 'Open Sync › Pair a Device on the Mac or iPad and scan its code with the iPhone. Your history follows.'],
+      ['Keep it open nearby', 'New data arrives whenever the iPhone app runs near your Mac or iPad. The same dashboard appears.'],
       ['Connect an agent', 'On the Mac, open Agents and add OnePulse to Claude, Codex or Cursor.'],
     ],
     install: [['Mac · macOS 26 or later', 'brew install --cask jhasubhash/tap/onepulse']],
@@ -562,7 +562,7 @@ export const details = {
     installNote:
       'Signed with a Developer ID and notarized by Apple, and OnePulse updates itself in place. On iPhone, iPad and Apple Watch (iOS and watchOS 26 or later) it is in beta on TestFlight. OnePulse is not a medical device and does not give medical advice.',
     privacy:
-      'Your health data goes from Apple Health to your own devices and your own iCloud Drive. There is no server, no account, no advertising and no analytics, and lab reports and photos are read on your device.',
+      'Your health data goes from Apple Health straight to your own devices, encrypted, with no cloud in between. There is no server, no account, no advertising and no analytics, and lab reports and photos are read on your device.',
     legal: [
       ['Privacy policy', '/onepulse/privacy'],
       ['Support', '/onepulse/support'],

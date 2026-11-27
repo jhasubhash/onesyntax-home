@@ -4,10 +4,10 @@ import { details } from '../../data/details'
 export default function OnePulsePrivacy() {
   return (
     <DocPage app="onepulse" title="Privacy policy" updated="27 November 2026" pages={details.onepulse.legal} current="/onepulse/privacy"
-      description="How OnePulse handles your health data: it stays on your devices and in your own iCloud. No server, no account, no analytics.">
+      description="How OnePulse handles your health data: it stays on your own devices and goes straight between them. No server, no cloud, no account, no analytics.">
       <div className="callout">
-        <p><strong>In short:</strong> OnePulse has no server. Your health data goes from Apple Health to your own devices and your own
-          iCloud account, and the developer never receives, sees or stores it. There is no account, no advertising, no analytics and no
+        <p><strong>In short:</strong> OnePulse has no server. Your health data goes from Apple Health straight to your own devices,
+          never to iCloud or any other cloud, and the developer never receives, sees or stores it. There is no account, no advertising, no analytics and no
           tracking, and nothing is sold or shared.</p>
       </div>
 
@@ -33,9 +33,12 @@ export default function OnePulsePrivacy() {
 
       <h2>Where it is kept</h2>
       <ul>
-        <li>On <strong>your devices</strong>, and in <strong>your own iCloud account</strong> (OnePulse’s private iCloud container),
-          which is how your iPhone, iPad, Apple Watch and Mac share it. Apple holds that data under your Apple Account; see
-          Apple’s privacy policy.</li>
+        <li>On <strong>your devices</strong> only. Your iPhone, iPad and Mac share it <strong>directly with each other</strong>, over
+          your local network or Apple’s peer-to-peer Wi-Fi, once you pair them with a code. The connection is encrypted with a key
+          that only your paired devices hold. The Apple Watch gets only what a workout needs, from your iPhone.</li>
+        <li>OnePulse does <strong>not</strong> store your health data in iCloud or any other cloud service.</li>
+        <li>Like any app’s data, OnePulse’s data on your iPhone or iPad can be included in your device backups if you back up the
+          device (to iCloud or a computer). Apple handles those backups under your Apple Account.</li>
         <li>OnePulse has <strong>no server</strong>. The developer cannot see, access or recover your data.</li>
         <li>Lab reports and photos are read <strong>on your device</strong> with Apple’s Vision and PDFKit. The weekly review is written by
           Apple Intelligence <strong>on your device</strong>.</li>
@@ -73,12 +76,11 @@ export default function OnePulsePrivacy() {
       <ul>
         <li>Change which Health types OnePulse can read or write in Settings › Privacy &amp; Security › Health › OnePulse.</li>
         <li>Delete OnePulse from each device to remove its local data.</li>
-        <li>Remove its iCloud data in Settings › [your name] › iCloud › Manage Storage › OnePulse (System Settings › Apple Account ›
-          iCloud on the Mac).</li>
+        <li>Stop a device sharing with the others with Sync › Unpair.</li>
         <li>Data you allowed OnePulse to write to Health stays in Health until you delete it there.</li>
       </ul>
       <p>Because the developer holds none of your data, there is nothing to request, export or erase from the developer; everything is
-        under your control on your devices and in your iCloud account.</p>
+        under your control on your devices.</p>
 
       <h2>Not medical advice</h2>
       <p>OnePulse shows your own data and general information. It is not a medical device and does not diagnose, treat or prevent any

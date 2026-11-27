@@ -38,7 +38,7 @@ export default function OnePulseTerms() {
         that agent, not from OnePulse, and its use of your data is governed by its provider’s terms and privacy policy.</p>
 
       <h2>Your data</h2>
-      <p>Your data is yours. It stays on your devices and in your iCloud account as described in the{' '}
+      <p>Your data is yours. It stays on your own devices as described in the{' '}
         <a href="/onepulse/privacy">privacy policy</a>. Keep your own backups of anything you can’t afford to lose.</p>
 
       <h2>No warranty</h2>
