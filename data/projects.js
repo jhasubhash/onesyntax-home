@@ -86,6 +86,34 @@ export const projects = [
     ],
   },
   {
+    id: 'onepulse',
+    name: 'OnePulse',
+    tagline: 'All of Apple Health, on every screen you own.',
+    badge: 'New',
+    description:
+      'A private health dashboard for Mac, iPad, iPhone and Apple Watch. Charts you can explore across years, blood tests read on your device and charted over time, readiness and training load, guided workouts on your wrist, and an MCP server so your AI agents can read it all. Synced through your own iCloud.',
+    platform: 'macOS · iOS · watchOS 26+',
+    stack: ['Swift 6', 'SwiftUI', 'HealthKit'],
+    license: 'Free',
+    accent: '#ff375f',
+    install: 'brew install --cask jhasubhash/tap/onepulse',
+    features: [
+      ['Lab reports, charted', 'Drop in blood-test PDFs or photos. Every marker is read on-device and charted across the years.'],
+      ['Your agents can ask', 'A built-in MCP server lets Claude, Codex or Cursor read your health data, read-only.'],
+      ['Readiness and training load', 'A morning score from HRV, resting heart rate and sleep, plus fitness, fatigue and form.'],
+      ['Workouts on your wrist', 'Guided and gym workouts on Apple Watch, with live heart rate and reps counted from your wrist.'],
+    ],
+    images: [
+      { src: '/onepulse/mac-summary.png', alt: 'The OnePulse summary on Mac: readiness, activity rings, streaks and the week', w: 1440, h: 900 },
+      { src: '/onepulse/mac-labs.png', alt: 'Lab results: the latest report, findings and every marker charted across reports', w: 1440, h: 900 },
+      { src: '/onepulse/mac-readiness.png', alt: 'Readiness: today’s score and what is driving it', w: 1440, h: 900 },
+    ],
+    links: [
+      ['Releases', 'https://github.com/jhasubhash/onepulse-releases/releases'],
+      ['Privacy', '/onepulse/privacy'],
+    ],
+  },
+  {
     id: 'oneprompt',
     name: 'OnePrompt',
     tagline: 'A terminal drawn like an ink painting.',

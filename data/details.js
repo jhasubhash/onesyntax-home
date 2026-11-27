@@ -1,6 +1,6 @@
-// Long-form content for the dedicated /onecast, /onepaper and /oneprompt pages.
+// Long-form content for the dedicated /onecast, /onepaper, /onepulse and /oneprompt pages.
 // Each feature: { id, kicker, title, body, bullets?, media, flip? }
-// media: { type: 'img' | 'video' | 'imgs', ... }; { type: 'phones', shots: [...] } shows phone screenshots in a row
+// media: { type: 'img', ... }; { type: 'phones' | 'tablets' | 'watches', shots: [...] } shows device screenshots in a row; mcp: {...} draws the MCP setup panel
 export const details = {
   onecast: {
     heroNote: 'Built with SwiftUI and AppKit. Zero third-party dependencies, no Electron, no telemetry, under 100 MB of RAM.',
@@ -374,6 +374,200 @@ export const details = {
       'Signed with a Developer ID and notarized by Apple, and OnePaper updates itself in place. On iPhone and iPad (iOS 26 or later) it is in beta on TestFlight.',
     privacy:
       'Your notes stay on your devices and in your own iCloud account. AI features talk to Claude only when you use them, with your own API key or Claude plan.',
+  },
+
+
+  onepulse: {
+    heroNote: 'Native SwiftUI on Mac, iPad, iPhone and Apple Watch. Your health data goes from Apple Health to your own devices and your own iCloud; there is no OnePulse server, no account and no analytics.',
+    stats: [
+      ['130+', 'lab markers recognised'],
+      ['21', 'MCP tools for your agents'],
+      ['Mac · iPad · iPhone · Watch', 'one app'],
+      ['0', 'servers, accounts or trackers'],
+    ],
+    features: [
+      {
+        id: 'labs',
+        kicker: 'Highlight · Lab reports',
+        title: 'Your blood tests, charted over the years',
+        body: 'Drop in your lab report PDFs, several at once, a photo of the printed page, or scan it with the iPhone camera. OnePulse reads the results on your device, recognises each marker and its unit, and puts every report on one dashboard.',
+        bullets: [
+          'More than 130 markers across blood sugar, cholesterol, liver, kidney, thyroid, blood count, vitamins, hormones and more, with units converted so reports from different labs line up.',
+          'Each marker charted across every report, with its reference range, the change since last time and a plain-words note on what moves it.',
+          'Findings point out what is out of range, what is changing, and markers that travel together, like a metabolic pattern of LDL, liver enzymes and triglycerides.',
+          'Doctor Report turns vitals, labs and medications into a clean PDF, with your questions for the visit.',
+        ],
+        media: { type: 'img', src: '/onepulse/mac-labs.png', alt: 'Lab Results: the latest report, findings, and markers grouped by panel with their history', w: 1440, h: 900 },
+      },
+      {
+        id: 'marker',
+        kicker: 'Lab reports',
+        title: 'Every marker has a story',
+        body: 'Open a marker to see each result against its healthy range, what it is, and what tends to push it up or down. The notes in a report, like a scan finding, are kept beside the numbers.',
+        media: { type: 'img', src: '/onepulse/mac-labmarker.png', alt: 'A uric acid marker page: results across four reports, its range and what moves it', w: 1440, h: 900 },
+        flip: true,
+      },
+      {
+        id: 'agents',
+        kicker: 'Highlight · MCP for AI agents',
+        title: 'Ask your AI about your health',
+        body: 'OnePulse for Mac ships an MCP server. Add it to Claude Code, Claude Desktop, Codex or Cursor from the Agents page in one click, then just ask: how did I sleep this month, is my HRV recovering, what changed in my bloodwork since last year?',
+        bullets: [
+          '21 tools: an overview to start from, daily, hourly and raw values for every metric, sleep stages, workouts with routes and zones, ECGs, rings, readiness, training load, strength sessions, goals, streaks, medications, alerts and lab results.',
+          'compare_metrics finds what moves together, with lags, and query_sql answers anything the other tools do not cover.',
+          'Read-only, against the store on your Mac. It runs only when your agent starts it, so nothing is shared until you connect one.',
+        ],
+        mcp: {
+          command: 'claude mcp add onepulse --scope user -- /Applications/OnePulse.app/Contents/MacOS/onepulse-mcp',
+          ask: [
+            'How has my resting heart rate changed since I started running?',
+            'Do I sleep worse on days I train late?',
+            'Summarise my last three blood tests and what improved.',
+          ],
+          tools: ['health_overview', 'list_metrics', 'get_daily', 'get_hourly', 'get_samples', 'get_sleep', 'get_workouts', 'get_ecgs', 'get_activity_rings',
+            'get_readiness', 'get_weekly_review', 'compare_metrics', 'get_training_load', 'get_strength_training', 'get_lab_results', 'get_goals',
+            'get_streaks', 'get_medications', 'get_body_progress', 'get_alerts', 'query_sql'],
+        },
+        flip: false,
+      },
+      {
+        id: 'charts',
+        kicker: 'Charts',
+        title: 'Charts made for exploring years, not glancing at today',
+        body: 'Every metric Health records, grouped into Activity, Body, Vitals, Respiratory, Mobility, Hearing, Nutrition and Mindfulness, each with its own page.',
+        bullets: [
+          'Hover or tap any chart for the exact values of a day or week.',
+          'Drag across a chart on the Mac or pinch on iPhone and iPad to zoom in, then move earlier or later. Five years, then one fortnight.',
+          'Heart, Sleep, Workouts and Training over 30 days, 90 days, a year or everything, with ECGs and workout routes.',
+          'Compare any two metrics to find links, like steps and sleep, a day or two apart.',
+        ],
+        media: { type: 'img', src: '/onepulse/mac-heart.png', alt: 'Heart: daily heart-rate range, resting heart rate, HRV and cardio fitness', w: 1440, h: 900 },
+        flip: true,
+      },
+      {
+        id: 'readiness',
+        kicker: 'Readiness',
+        title: 'Know how ready you are each morning',
+        body: 'A score from overnight HRV, resting heart rate, last night’s sleep, recent training load, wrist temperature and breathing rate, against your own 60-day normal. It says what is driving it, and what kind of day it is good for.',
+        bullets: [
+          'Alerts when something shifts for days: resting heart rate creeping up, HRV down, a week of sleep debt.',
+          'A weekly review written by Apple Intelligence, on your device.',
+          'On the Home Screen, Lock Screen and Mac desktop as a widget.',
+        ],
+        media: { type: 'img', src: '/onepulse/mac-readiness.png', alt: 'Readiness: today’s score, what is driving it and its history', w: 1440, h: 900 },
+      },
+      {
+        id: 'train',
+        kicker: 'Train',
+        title: 'Workouts that fit your level and your kit',
+        body: 'A gym logger and guided home workouts in one place. Pick Beginner, Intermediate or Advanced and the weights you own, and every routine, set and suggestion follows.',
+        bullets: [
+          '171 exercises with illustrations, each saying which muscles it works and how to hold the weights.',
+          'Last time’s sets beside each one, a nudge to add a rep or some weight, and records when you beat them.',
+          'Guided workouts with a voice, timers and a rest Live Activity on the Lock Screen. Say “Start today’s workout” to Siri.',
+          'Every finished workout goes to Apple Health with calories from what you actually lifted.',
+        ],
+        media: { type: 'img', src: '/onepulse/mac-train.png', alt: 'The Train page: a workout in progress, today’s suggestion, the plan and guided workouts', w: 1440, h: 900 },
+        flip: true,
+      },
+      {
+        id: 'load',
+        kicker: 'Training load',
+        title: 'Fitness, fatigue and form',
+        body: 'Every workout’s heart rate becomes training load. OnePulse tracks fitness over six weeks, fatigue over one, and the form between them, warns you when you ramp up too fast, and keeps your personal records.',
+        media: { type: 'img', src: '/onepulse/mac-training.png', alt: 'Training load: form, fitness and fatigue over time, weekly load, cardio fitness and personal records', w: 1440, h: 900 },
+      },
+      {
+        id: 'watch',
+        kicker: 'Apple Watch',
+        title: 'Your workout, on your wrist',
+        body: 'Start a workout on the iPhone and it opens on your Watch by itself. Or leave the phone in the locker: your plan, routines and guided workouts are already on the Watch.',
+        bullets: [
+          'Live heart rate and calories, the exercise picture moving through its reps, and the set you are on.',
+          'Reps counted from your wrist’s movement. A tap on the wrist when rest is over.',
+          'Saved to Apple Health from the Watch, and back in your training history on every device.',
+        ],
+        media: {
+          type: 'watches',
+          shots: [
+            { src: '/onepulse/watch-plans.png', alt: 'The Watch’s Train list: guided workouts ready to start', w: 416, h: 496 },
+            { src: '/onepulse/watch-workout.png', alt: 'A Watch workout: time, heart rate, calories and a goblet squat set', w: 416, h: 496 },
+            { src: '/onepulse/watch-hiit.png', alt: 'A timed HIIT move on the Watch', w: 416, h: 496 },
+          ],
+        },
+        full: true,
+      },
+      {
+        id: 'body',
+        kicker: 'Body progress',
+        title: 'Progress you can see',
+        body: 'Guided check-in photos, measured on your device: waist, V-taper, face and more, with an aligned before-and-after slider and a timelapse. Lock them behind Face ID if you like. The photos never leave your devices and your iCloud.',
+        media: { type: 'img', src: '/onepulse/mac-body.png', alt: 'Body progress: a before and after slider with measured changes', w: 1440, h: 900 },
+        flip: true,
+      },
+      {
+        id: 'iphone',
+        kicker: 'iPhone',
+        title: 'Your iPhone collects, every screen shows',
+        body: 'The iPhone reads Apple Health and syncs it in the background, through your own iCloud Drive, to OnePulse on your Mac and iPad. All of them show the same dashboard.',
+        media: {
+          type: 'phones',
+          shots: [
+            { src: '/onepulse/iphone-summary.png', alt: 'The summary on iPhone', w: 603, h: 1311 },
+            { src: '/onepulse/iphone-labs.png', alt: 'Lab results on iPhone', w: 603, h: 1311 },
+            { src: '/onepulse/iphone-train.png', alt: 'The Train tab on iPhone', w: 603, h: 1311 },
+          ],
+        },
+        full: true,
+      },
+      {
+        id: 'ipad',
+        kicker: 'iPad',
+        title: 'The full dashboard on iPad',
+        body: 'The iPad gets the same sidebar dashboard as the Mac, with pinch to zoom on every chart. It reads what your iPhone syncs, so there is nothing to set up.',
+        media: {
+          type: 'tablets',
+          shots: [
+            { src: '/onepulse/ipad-summary.png', alt: 'The summary on iPad', w: 900, h: 1200 },
+            { src: '/onepulse/ipad-labs.png', alt: 'Lab results on iPad', w: 900, h: 1200 },
+          ],
+        },
+        full: true,
+      },
+    ],
+    grid: [
+      ['🔥', 'Streaks and milestones', 'Ring and habit streaks with rest days and freezes, monthly challenges and badges.'],
+      ['🎯', 'Goals', 'Any metric, as a daily habit or a target with a projected date.'],
+      ['💊', 'Medications', 'Reminders, adherence, and what changed since you started.'],
+      ['🫀', 'ECGs', 'Every Apple Watch ECG, beat by beat, with its classification.'],
+      ['🗺️', 'Workout routes', 'Maps, splits and heart-rate zones for runs, rides and walks.'],
+      ['🏆', 'Records', 'Personal bests from your workouts and your days, and a Year in Review.'],
+      ['🔗', 'Compare', 'Which metrics move together and with what delay, as a correlation matrix.'],
+      ['🧾', 'Doctor Report', 'A clean PDF of vitals, labs, medications and your questions.'],
+      ['📱', 'Widgets', 'Readiness, Streaks, Steps, Sleep, Medications, Training and any metric or goal.'],
+      ['🗣️', 'Siri and Shortcuts', '“What’s my readiness?”, “Start today’s workout”, on the Action button too.'],
+      ['📅', 'Weekly review', 'Seven days against the seven before, written on-device by Apple Intelligence.'],
+      ['🔔', 'Alerts', 'Resting heart rate, HRV, sleep debt and blood pressure trends, before you notice.'],
+    ],
+    steps: [
+      ['iPhone first', 'Install OnePulse on the iPhone that has your Health data, and allow the types you want.'],
+      ['Let it sync', 'It sends your history to your own iCloud Drive, then keeps up in the background.'],
+      ['Open the Mac or iPad', 'Install it there with the same Apple Account. The same dashboard appears.'],
+      ['Connect an agent', 'On the Mac, open Agents and add OnePulse to Claude, Codex or Cursor.'],
+    ],
+    install: [['Mac · macOS 26 or later', 'brew install --cask jhasubhash/tap/onepulse']],
+    downloads: [
+      ['Or download the DMG', 'https://github.com/jhasubhash/onepulse-releases/releases/latest', 'Download for Mac', 'DMG'],
+    ],
+    installNote:
+      'Signed with a Developer ID and notarized by Apple, and OnePulse updates itself in place. On iPhone, iPad and Apple Watch (iOS and watchOS 26 or later) it is in beta on TestFlight. OnePulse is not a medical device and does not give medical advice.',
+    privacy:
+      'Your health data goes from Apple Health to your own devices and your own iCloud Drive. There is no server, no account, no advertising and no analytics, and lab reports and photos are read on your device.',
+    legal: [
+      ['Privacy policy', '/onepulse/privacy'],
+      ['Support', '/onepulse/support'],
+      ['Terms of use', '/onepulse/terms'],
+    ],
   },
 
   oneprompt: {

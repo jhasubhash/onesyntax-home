@@ -1,4 +1,5 @@
 import CopyCommand from './CopyCommand'
+import { ExtLink } from './ProductPage'
 import DownloadButton from './DownloadButton'
 import AutoVideo from './AutoVideo'
 import SideDock from './SideDock'
@@ -31,7 +32,7 @@ export default function Project({ p, flip }) {
         <div className="links">
           <a className="more-link" href={`/${p.id}`}>Explore {p.name} &rarr;</a>
           {p.links.map(([label, href]) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label} &rarr;</a>
+            <ExtLink key={href} href={href}>{label} &rarr;</ExtLink>
           ))}
         </div>
         <p className="stack">{p.stack.join(' · ')}</p>

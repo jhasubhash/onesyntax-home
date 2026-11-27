@@ -9,6 +9,25 @@ import Clip from './Clip'
 import { projects } from '../data/projects'
 import { details } from '../data/details'
 
+// Site pages open in place; other sites in a new tab.
+export function ExtLink({ href, children }) {
+  return href.startsWith('/') ? <a href={href}>{children}</a> : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+}
+
+// The MCP setup as it reads in a terminal, with things to ask and every tool.
+function McpPanel({ m }) {
+  return (
+    <div className="mcp frame">
+      <div className="mcp-bar"><i /><i /><i /><span>Terminal</span></div>
+      <pre className="mcp-cmd"><span className="prompt">$ </span>{m.command}</pre>
+      <p className="mcp-label">Then ask</p>
+      <ul className="mcp-ask">{m.ask.map((q) => <li key={q}>{q}</li>)}</ul>
+      <p className="mcp-label">{m.tools.length} read-only tools</p>
+      <div className="mcp-tools">{m.tools.map((t) => <code key={t}>{t}</code>)}</div>
+    </div>
+  )
+}
+
 function Hero({ p, d }) {
   return (
     <section className="p-hero">
@@ -26,7 +45,7 @@ function Hero({ p, d }) {
         <div className="p-cta">
           {p.install ? <CopyCommand command={p.install} /> : <DownloadButton {...p.download} />}
           <div className="links">
-            {p.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label} &rarr;</a>)}
+            {p.links.map(([label, href]) => <ExtLink key={href} href={href}>{label} &rarr;</ExtLink>)}
           </div>
         </div>
       </Reveal>
@@ -62,7 +81,13 @@ function Feature({ f, p, dock }) {
             {m.shots.map((s) => <img key={s.src} className="frame" src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" />)}
           </div>
         )}
-        {m && m.type !== 'phones' && <img className="frame" src={m.src} alt={m.alt} width={m.w} height={m.h} loading="lazy" />}
+        {m && (m.type === 'watches' || m.type === 'tablets') && (
+          <div className={m.type}>
+            {m.shots.map((s) => <img key={s.src} className="frame" src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" />)}
+          </div>
+        )}
+        {f.mcp && <McpPanel m={f.mcp} />}
+        {m && m.type === 'img' && <img className="frame" src={m.src} alt={m.alt} width={m.w} height={m.h} loading="lazy" />}
         {f.clip && <Clip base={f.clip} label={f.title} size={f.clipSize} />}
         {f.widgets && (
           <div className="widget-stage" style={{ '--accent': p.accent }}>
@@ -105,8 +130,11 @@ function Install({ d, p }) {
           ))}
         </div>
         <p className="muted">{d.installNote}</p>
+        {d.legal && (
+          <p className="legal-links">{d.legal.map(([label, href], i) => <span key={href}>{i > 0 && ' · '}<a href={href}>{label}</a></span>)}</p>
+        )}
         <div className="links big">
-          {p.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label} &rarr;</a>)}
+          {p.links.map(([label, href]) => <ExtLink key={href} href={href}>{label} &rarr;</ExtLink>)}
           <a href="https://www.buymeacoffee.com/subhashjha" target="_blank" rel="noopener noreferrer">Buy me a coffee &rarr;</a>
         </div>
       </Reveal>
@@ -199,6 +227,39 @@ export function OnePaperPage() {
         </section>
         <Install d={d} p={p} />
         <Other id="onepaper" />
+      </main>
+    </Layout>
+  )
+}
+
+export function OnePulsePage() {
+  const p = projects.find((x) => x.id === 'onepulse')
+  const d = details.onepulse
+  return (
+    <Layout active="onepulse" accent={p.accent} title="OnePulse: all of Apple Health, on every screen you own"
+      description="A private health dashboard for Mac, iPad, iPhone and Apple Watch: explorable charts, lab reports charted over time, readiness, training load, Watch workouts and an MCP server for your AI agents.">
+      <main className="detail">
+        <Hero p={p} d={d} />
+        {d.features.map((f) => <Feature key={f.id} f={f} p={p} />)}
+        <section id="more" className="more">
+          <Reveal><p className="kicker">Details</p><h2>And everything else</h2></Reveal>
+          <div className="grid">
+            {d.grid.map(([ic, t, b], i) => (
+              <Reveal key={t} className="gcard" delay={(i % 3) * 70}><span className="ic">{ic}</span><b>{t}</b><span>{b}</span></Reveal>
+            ))}
+          </div>
+        </section>
+        <section className="steps-s">
+          <Reveal><p className="kicker">Quick start</p><h2>Your dashboard in a few minutes</h2></Reveal>
+          <ol className="steps">
+            {d.steps.map(([t, b], i) => (
+              <Reveal as="li" key={t} delay={i * 80}><i>{i + 1}</i><b>{t}</b><span>{b}</span></Reveal>
+            ))}
+          </ol>
+          <Reveal><p className="muted note">{d.privacy} <a href="/onepulse/privacy">Privacy policy &rarr;</a></p></Reveal>
+        </section>
+        <Install d={d} p={p} />
+        <Other id="onepulse" />
       </main>
     </Layout>
   )

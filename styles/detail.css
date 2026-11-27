@@ -138,3 +138,44 @@ kbd { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; color: var(--acc
 .demo-s { padding: 72px 0 88px; border-top: 1px solid var(--line); text-align: center; scroll-margin-top: 50px; }
 .demo-s .lede { margin: 0 auto 30px; }
 .demo-video { display: block; width: 100%; height: auto; background: #000; }
+
+/* OnePulse: iPad and Apple Watch screenshots, the MCP panel, and links to the legal pages */
+.tablets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
+.tablets .frame { border-radius: 22px; }
+.watches { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+.watches .frame { width: 208px; height: auto; border-radius: 46px; border: 10px solid #1c1c1e; outline: 1px solid rgba(255,255,255,.14); background: #000; }
+.mcp { background: #0b0b0d; padding: 0 0 22px; overflow: hidden; text-align: left; }
+.mcp-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.mcp-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3c; }
+.mcp-bar span { margin-left: 8px; color: var(--muted); font-size: 12px; }
+.mcp-cmd { margin: 0; padding: 18px 20px; font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); white-space: pre-wrap; word-break: break-all; }
+.mcp-cmd .prompt { color: var(--accent); }
+.mcp-label { margin: 6px 20px 10px; color: var(--accent); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.mcp-ask { list-style: none; margin: 0 20px 18px; padding: 0; display: grid; gap: 8px; }
+.mcp-ask li { padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: color-mix(in srgb, var(--accent) 14%, #17171a); font-size: 14px; }
+.mcp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 20px; }
+.mcp-tools code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; padding: 4px 8px; border-radius: 6px; background: #17171a; border: 1px solid rgba(255,255,255,.08); color: var(--muted); }
+.legal-links { font-size: 14px; color: var(--muted); }
+.legal-links a { color: var(--text); }
+@media (max-width: 600px) { .tablets { gap: 12px; } .watches { gap: 14px; } .watches .frame { width: 140px; border-radius: 32px; border-width: 6px; } }
+
+/* Legal and support pages */
+.doc { max-width: 760px; padding: 64px 0 40px; }
+.doc h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -.03em; margin: 0 0 8px; }
+.doc .updated { color: var(--muted); font-size: 14px; margin: 0 0 36px; }
+.doc h2 { font-size: 1.35rem; letter-spacing: -.01em; margin: 40px 0 12px; }
+.doc h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+.doc p, .doc li { color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+.doc strong { color: var(--text); }
+.doc a { color: var(--accent); }
+.doc ul { padding-left: 20px; display: grid; gap: 6px; }
+.doc table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+.doc th, .doc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--muted); }
+.doc th { color: var(--text); font-weight: 600; }
+.doc .callout { padding: 16px 20px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--panel); }
+.doc-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 30px; font-size: 14px; }
+.doc-nav a { color: var(--muted); }
+.doc-nav a.on { color: var(--text); }
+.doc details { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--panel); margin: 10px 0; }
+.doc summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.doc details p { margin: 10px 0 0; }
