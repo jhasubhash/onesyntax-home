@@ -374,6 +374,10 @@ export const details = {
       'Signed with a Developer ID and notarized by Apple, and OnePaper updates itself in place. On iPhone and iPad (iOS 26 or later) it is in beta on TestFlight.',
     privacy:
       'Your notes stay on your devices and in your own iCloud account. AI features talk to Claude only when you use them, with your own API key or Claude plan.',
+    legal: [
+      ['Privacy policy', '/onepaper/privacy'],
+      ['Support', '/onepaper/support'],
+    ],
   },
 
 
