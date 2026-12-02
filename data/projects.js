@@ -114,6 +114,33 @@ export const projects = [
     ],
   },
   {
+    id: 'onegazette',
+    name: 'OneGazette',
+    tagline: 'Every newsletter you read, in one paper.',
+    badge: 'New',
+    description:
+      'A calm, newspaper-style reader for Mac, iPad and iPhone. Follow newsletters by their feed or read them from your mail, keep every issue offline with its images, and have it all in step across your devices through your own iCloud.',
+    platform: 'macOS · iOS 26+',
+    stack: ['Swift 6', 'SwiftUI', 'CloudKit'],
+    license: 'Free',
+    accent: '#d4664f',
+    download: { href: 'https://github.com/jhasubhash/onegazette-releases/releases/latest', label: 'Download for Mac', note: 'DMG' },
+    features: [
+      ['Every newsletter, one paper', 'Substack, Beehiiv, Ghost, Buttondown, Medium, any blog or RSS feed.'],
+      ['Or straight from your mail', 'Connect any IMAP mailbox, read-only, and every sender becomes a newsletter.'],
+      ['Offline, with images', 'The last month of issues is kept on your devices, pictures and all.'],
+      ['In step everywhere', 'Read on the iPad, it’s read on the Mac. Synced privately through iCloud.'],
+    ],
+    images: [
+      { src: '/onegazette/ipad-today.png', alt: 'The OneGazette front page on iPad: the newest issues set as a newspaper', w: 1440, h: 1080 },
+      { src: '/onegazette/ipad-reader.png', alt: 'Reading an issue with its diagrams, in the Gazette’s type', w: 1440, h: 1080 },
+    ],
+    links: [
+      ['Releases', 'https://github.com/jhasubhash/onegazette-releases/releases'],
+      ['Privacy', '/onegazette/privacy'],
+    ],
+  },
+  {
     id: 'oneprompt',
     name: 'OnePrompt',
     tagline: 'A terminal drawn like an ink painting.',

@@ -143,6 +143,70 @@ export const details = {
       'Nothing is asked for up front. Accessibility is the main permission (paste, snippets, window management), requested the first time a feature needs it. Snippet keystrokes are matched locally, never stored and never sent anywhere.',
   },
 
+  onegazette: {
+    heroNote: 'Native SwiftUI on Mac, iPad and iPhone. Your newsletters, marks and saved links live on your devices and in your own iCloud; there is no OneGazette server, no account and no analytics.',
+    stats: [
+      ['RSS · Atom · IMAP', 'feeds and mail'],
+      ['30 days', 'kept offline, with images'],
+      ['Mac · iPad · iPhone', 'one paper'],
+      ['0', 'servers, accounts or trackers'],
+    ],
+    features: [
+      {
+        id: 'front-page',
+        kicker: 'Today',
+        title: 'Your newsletters, set as a front page',
+        body: 'Today lays out the newest issues like a morning paper: the lead story large, the rest of the week in columns. Unread, Starred and Archive are plain lists, and J, K, O, S and E move through them without the mouse.',
+        media: { type: 'img', src: '/onegazette/ipad-today.png', alt: 'The OneGazette front page on iPad', w: 1440, h: 1080 },
+      },
+      {
+        id: 'reader',
+        kicker: 'Reading',
+        title: 'A clean copy, in the Gazette’s type',
+        body: 'Each issue opens as a quiet page in classic book faces, with its images and diagrams, no tracking pixels and no clutter. Make the text bigger or narrower, hide the images, or open the original a click away.',
+        bullets: [
+          'Issues from the last 30 days are saved with their images, so they read on a plane.',
+          'Save any web page as a Saved Link and it is kept offline the same way.',
+          'Paid newsletters: sign in to the site once, or read them from your mail where they arrive in full.',
+        ],
+        media: { type: 'img', src: '/onegazette/ipad-reader.png', alt: 'An issue open in the reader on iPad', w: 1440, h: 1080 },
+        flip: true,
+      },
+      {
+        id: 'sources',
+        kicker: 'Newsletters',
+        title: 'By feed or by email',
+        body: 'Paste a newsletter’s address, such as name.substack.com, and OneGazette finds its feed. Or connect one mailbox over IMAP (Gmail, iCloud Mail, Fastmail, Yahoo or any IMAP server, with an app password) and pick the folder your newsletters land in. Nothing in the mailbox is marked, moved or sent.',
+        bullets: [
+          'Import and export your list as OPML.',
+          'Optional alerts for new issues, per device and per newsletter.',
+          'Read issues are cleared after 90 days (or when you choose); starred ones are kept.',
+        ],
+        media: { type: 'phones', shots: [
+          { src: '/onegazette/iphone-today.png', alt: 'Today on iPhone', w: 506, h: 1100 },
+          { src: '/onegazette/iphone-issue.png', alt: 'An issue on iPhone', w: 506, h: 1100 },
+          { src: '/onegazette/iphone-unread.png', alt: 'Unread on iPhone', w: 506, h: 1100 },
+        ] },
+      },
+    ],
+    steps: [
+      ['Follow a newsletter', 'Paste its address in Newsletters, or import an OPML file from another reader.'],
+      ['Or connect your mail', 'Add an IMAP account with an app password and choose the folder or label.'],
+      ['Read anywhere', 'Sign in to the same iCloud on your Mac, iPad and iPhone and your paper follows you.'],
+    ],
+    downloads: [
+      ['Mac · macOS 26 or later', 'https://github.com/jhasubhash/onegazette-releases/releases/latest', 'Download for Mac', 'DMG'],
+    ],
+    installNote:
+      'Signed with a Developer ID and notarized by Apple, and OneGazette updates itself in place. On iPhone and iPad (iOS 26 or later) it is coming to the App Store.',
+    privacy:
+      'Your newsletters, reading marks and saved links stay on your devices and in your own iCloud. Your mail password stays in your iCloud Keychain. No server, no account, no advertising, no analytics.',
+    legal: [
+      ['Privacy policy', '/onegazette/privacy'],
+      ['Support', '/onegazette/support'],
+    ],
+  },
+
   onepaper: {
     heroNote: 'Native SwiftUI on Mac, iPad and iPhone. Your notes live on your devices and in your own iCloud; there is no OnePaper server.',
     heroVideo: { src: '/onepaper/scenes-hero.mp4', poster: '/onepaper/scenes-hero.jpg', label: 'A OnePaper scene turning from 2D to free 3D', w: 1280, h: 720 },

@@ -265,6 +265,31 @@ export function OnePulsePage() {
   )
 }
 
+export function OneGazettePage() {
+  const p = projects.find((x) => x.id === 'onegazette')
+  const d = details.onegazette
+  return (
+    <Layout active="onegazette" accent={p.accent} title="OneGazette: every newsletter you read, in one paper"
+      description="A calm, newspaper-style newsletter reader for Mac, iPad and iPhone: feeds and email newsletters, offline with images, synced through your own iCloud.">
+      <main className="detail">
+        <Hero p={p} d={d} />
+        {d.features.map((f) => <Feature key={f.id} f={f} p={p} />)}
+        <section className="steps-s">
+          <Reveal><p className="kicker">Quick start</p><h2>Your paper in a minute</h2></Reveal>
+          <ol className="steps">
+            {d.steps.map(([t, b], i) => (
+              <Reveal as="li" key={t} delay={i * 80}><i>{i + 1}</i><b>{t}</b><span>{b}</span></Reveal>
+            ))}
+          </ol>
+          <Reveal><p className="muted note">{d.privacy} <a href="/onegazette/privacy">Privacy policy &rarr;</a></p></Reveal>
+        </section>
+        <Install d={d} p={p} />
+        <Other id="onegazette" />
+      </main>
+    </Layout>
+  )
+}
+
 export function OnePromptPage() {
   const p = projects.find((x) => x.id === 'oneprompt')
   const d = details.oneprompt
